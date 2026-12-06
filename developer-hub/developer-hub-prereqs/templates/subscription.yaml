@@ -10,7 +10,7 @@ metadata:
 spec:
   channel: {{ .Values.operator.channel }}
   {{- if .Values.operator.startingCSV }}
-  startingCSV: {{ .Values.operator.startingCSV }}
+  # startingCSV: {{ .Values.operator.startingCSV }}
   {{- end }}
   installPlanApproval: {{ .Values.operator.installPlanApproval }}
   name: rhdh
