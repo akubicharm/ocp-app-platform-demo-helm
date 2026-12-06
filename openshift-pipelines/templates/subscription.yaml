@@ -3,6 +3,9 @@ apiVersion: operators.coreos.com/v1alpha1
 kind: Subscription
 metadata:
   name: {{ include "openshift-pipelines.name" . }}-operator
+  namespace: {{ .Values.namespace }}
+  annotations:
+    console.openshift.io/plugins: '["pipelines-console-plugin"]'  
 spec:
   channel: {{ .Values.subscription.channel }}
   installPlanApproval: {{ .Values.subscription.installPlanApproval }}
