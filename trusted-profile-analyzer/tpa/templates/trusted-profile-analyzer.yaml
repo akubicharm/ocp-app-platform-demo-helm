@@ -3,9 +3,12 @@ apiVersion: rhtpa.io/v1
 metadata:
   name: tpa
   namespace: trusted-profile-analyzer
+  name: {{ .Values.name }}
+  namespace: {{ .Values.namespace }}  
 spec:
   #  route FQDN  is compsed [name] + [appDomain]
-  appDomain: -trusted-profile-analyzer.apps.ocp.xwmq8.sandbox632.opentlc.com
+  # appDomain:  -trusted-profile-analyzer.apps.ocp.xwmq8.sandbox632.opentlc.com
+  appDomain: {{ .Values.appDomain }}
   database:
     host: tpa-postgresql
     name:
