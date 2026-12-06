@@ -106,7 +106,7 @@ spec:
           name: tpa-postgresql
           key: database-password      
   oidc:
-    issuerUrl: https://sso.apps.ocp.xwmq8.sandbox632.opentlc.com/realms/backstage
+    issuerUrl: {{ .Values.oidc.issuerUrl }}
     clients:
       cli:
         clientId: tpa-cli
