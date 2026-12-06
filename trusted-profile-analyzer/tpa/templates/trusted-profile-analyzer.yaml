@@ -6,7 +6,7 @@ metadata:
   name: {{ .Values.name }}
   namespace: {{ .Values.namespace }}  
 spec:
-  #  route FQDN  is compsed [name] + [appDomain]
+  #  route FQDN  is "server" + [appDomain]
   # appDomain:  -trusted-profile-analyzer.apps.ocp.xwmq8.sandbox632.opentlc.com
   appDomain: {{ .Values.appDomain }}
   database:
