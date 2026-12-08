@@ -24,8 +24,8 @@ spec:
     metrics:
       enable: true
     # Alternative Visual Studio Marketplace for VS Code Compatible Editors.
-    # pluginRegistry:
-    #   openVSXURL: {{ .Values.openVSXURL | quote }}
+    pluginRegistry:
+      openVSXURL: {{ .Values.openVSXURL | quote }}
   containerRegistry: {}
   devEnvironments:
     startTimeoutSeconds: {{ .Values.devEnvironments.startTimeoutSeconds }}
@@ -45,10 +45,10 @@ spec:
         memory: {{ .Values.devEnvironments.resources.limits.memory | quote }}
     # containerBuildConfiguration:
     #   openShiftSecurityContextConstraint: container-build
-    containerRunConfiguration:
-      openShiftSecurityContextConstraint: container-run
+    # containerRunConfiguration:
+    #   openShiftSecurityContextConstraint: container-run
     # disableContainerBuildCapabilities: false
-    disableContainerRunCapabilities: false
+    # disableContainerRunCapabilities: false
     defaultEditor: {{ .Values.devEnvironments.defaultEditor }}
     defaultNamespace:
       autoProvision: true
