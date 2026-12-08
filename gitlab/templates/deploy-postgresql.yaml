@@ -27,7 +27,7 @@ spec:
           value: {{ $.Values.postgresql.dbName }}
         - name: DB_EXTENSION
           value: pg_trgm,btree_gist
-        image: quay.io/redhat-gpte/gitlab-postgresql:14
+        image: postgresql-18:latest
         imagePullPolicy: Always
         livenessProbe:
           exec:
