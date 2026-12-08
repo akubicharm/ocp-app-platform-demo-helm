@@ -47,8 +47,8 @@ spec:
     #   openShiftSecurityContextConstraint: container-build
     # containerRunConfiguration:
     #   openShiftSecurityContextConstraint: container-run
-    # disableContainerBuildCapabilities: false
-    disableContainerRunCapabilities: false
+    disableContainerBuildCapabilities: true # false
+    # disableContainerRunCapabilities: false
     defaultEditor: {{ .Values.devEnvironments.defaultEditor }}
     defaultNamespace:
       autoProvision: true
