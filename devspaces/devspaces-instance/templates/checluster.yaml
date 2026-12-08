@@ -46,7 +46,15 @@ spec:
     # containerBuildConfiguration:
     #   openShiftSecurityContextConstraint: container-build
     containerRunConfiguration:
-      openShiftSecurityContextConstraint: restricted-v2 #container-run
+      openShiftSecurityContextConstraint: container-run
+      containerSecurityContext:
+        allowPrivilegeEscalation: true
+        procMount: Unmasked
+        capabilities:
+          add:
+            - SETGID
+            - SETUID
+            - CHOWN      
     # disableContainerBuildCapabilities: false
     disableContainerRunCapabilities: false
     defaultEditor: {{ .Values.devEnvironments.defaultEditor }}
