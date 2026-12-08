@@ -9,9 +9,9 @@ metadata:
 spec:
   components:
     cheServer:
-      extraProperties:
-        CHE_OIDC_USERNAME__CLAIM: email
-        CHE_FORCE_REFRESH_PERSONAL_ACCESS_TOKEN: "true"
+      # extraProperties:
+      #   CHE_OIDC_USERNAME__CLAIM: email
+      #   CHE_FORCE_REFRESH_PERSONAL_ACCESS_TOKEN: "true"
       debug: false
       logLevel: INFO
     dashboard: {}
@@ -23,8 +23,9 @@ spec:
         images: "{{ range $i, $entry := .Values.imagePuller.images }}{{ if $i }};{{ end }}{{ $entry.name }}={{ $entry.image }}{{ end }}"
     metrics:
       enable: true
-    pluginRegistry:
-      openVSXURL: {{ .Values.openVSXURL | quote }}
+    # Alternative Visual Studio Marketplace for VS Code Compatible Editors.
+    # pluginRegistry:
+    #   openVSXURL: {{ .Values.openVSXURL | quote }}
   containerRegistry: {}
   devEnvironments:
     startTimeoutSeconds: {{ .Values.devEnvironments.startTimeoutSeconds }}
@@ -55,17 +56,17 @@ spec:
     secondsOfInactivityBeforeIdling: {{ .Values.devEnvironments.secondsOfInactivityBeforeIdling }}
     storage:
       pvcStrategy: per-workspace
-  gitServices:
-    gitlab:
-      - secretName: gitlab-oauth-config
-        endpoint: https://{{ .Values.gitlab.host }}
+  # gitServices:
+  #   gitlab:
+  #     - secretName: gitlab-oauth-config
+  #       endpoint: https://{{ .Values.gitlab.host }}
   # DevSpaces authenticates via OpenShift OAuth — the operator's gateway proxy
   # hardcodes provider="openshift" and ignores external OIDC overrides. Workshop
   # users log in through the "developers" OpenID provider added to the cluster
   # OAuth CR (see openshift-oauth/ chart), which redirects to Keycloak.
-  networking:
-    auth:
-      gateway:
-        configLabels:
-          app: che
-          component: che-gateway-config
+  networking: {}
+    # auth:
+    #   gateway:
+    #     configLabels:
+    #       app: che
+    #       component: che-gateway-config

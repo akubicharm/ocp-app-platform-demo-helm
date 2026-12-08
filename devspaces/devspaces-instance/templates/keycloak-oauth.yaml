@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: keycloak-oauth-config
+  namespace: {{ include "devspaces-instance.namespace" . }}
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: oauth-scm-configuration
+  annotations:
+    che.eclipse.org/oauth-scm-server: gitlab
+    che.eclipse.org/scm-server-endpoint: https://{{ .Values.gitlab.host }}
+    {{- include "devspaces-instance.argocd-syncwave" . | nindent 4 }}
+type: Opaque
+stringData:
+  id: "openshift"
+  secret: "2Y5GdY8Vf4iiBbILhbBrWYZsjbJdLSSv"
