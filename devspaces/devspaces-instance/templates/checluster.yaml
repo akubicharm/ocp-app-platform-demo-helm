@@ -46,7 +46,7 @@ spec:
     # containerBuildConfiguration:
     #   openShiftSecurityContextConstraint: container-build
     containerRunConfiguration:
-      openShiftSecurityContextConstraint: container-run
+      openShiftSecurityContextConstraint: nexted-container #container-run
     # disableContainerBuildCapabilities: false
     disableContainerRunCapabilities: false
     defaultEditor: {{ .Values.devEnvironments.defaultEditor }}
